@@ -55,8 +55,23 @@ TOP の News(「コラム」記事)と卒業生の進路(「受講生様イン�
 | Google Tag Manager | GTM(複数コンテナ・カンマ区切り) | `NEXT_PUBLIC_GTM_IDS` | `GTM-58D75LLL` |
 | CX / 行動計測・ヒートマップ | KARTE | `NEXT_PUBLIC_KARTE_ID` | `81f5dc95580fe42385d93c4da40b387e` |
 | 広告計測 | OpenAI Ads ピクセル | `NEXT_PUBLIC_OPENAI_ADS_PIXEL_ID` | `DNSeeLpdRTGGyfec5wUced` |
+| アフィリエイト計測 | もしもアフィリエイト | なし(公開値のため `src/components/Analytics/moshimoConfig.ts` に定数で保持) | `p_id=7443` / `pc_id=21468`。`/lp-career` と `/lp-career/complete` のみ(下記) |
 
 > 現行サイトでは同一 GTM コンテナが重複読み込みされていたため、新サイトではコンテナごとに 1 回に集約した。OpenAI Ads の `__bugfixTrackOpenAIAds` は基盤ピクセルのみ移植し、旧サイト固有のボタンイベント計測は新サイトの DOM に合わせて別途配線が必要。Search Console の登録要否は別途ユーザー確認。
+
+### もしもアフィリエイト(Issue #167、2026-12-08)
+
+旧サイト(bugfix-corp リポジトリ)にあったタグを、契約再開に伴い lp-career に限定して復元した。
+
+| ページ | タグ | 実装 |
+|------|------|------|
+| `/lp-career` | LP タグ `https://r.moshimo.com/af/r/maftag.js` | `MoshimoLpTag`(`next/script` の `lazyOnload`。FV の LCP と帯域を取り合わないため) |
+| `/lp-career/complete` | 成果タグ `https://r.moshimo.com/af/r/result.js?p_id=7443&pc_id=21468&m_v=<eventUid>` | `MoshimoConversionTag`(クライアントで URL の `eventUid` を読み、`id="msmaf"` の script を挿入) |
+
+- 他のページ(`/counseling-complete`・`/counseling/complete` を含む)には出力しない(オーナー指定)
+- `m_v` は Jicoo が予約完了後の転送先 URL に付ける `eventUid`(旧サイトと同じ方式)。Jicoo の転送設定でパラメータ付与を切っていると `m_v` は空で送られる
+- lp-career の Cookie 同意(07 §13.4)は Google Consent Mode のみで、KARTE・OpenAI Ads と同様にこのタグも同意の有無に関係なく読み込む
+- 経緯: 旧サイトでは 2026-03 に成果タグ(`/siid/counseling-complete`)と全ページの LP タグを追加。LP タグは 2026-06 に「未使用」として、成果タグは 2026-07-23 に「契約終了」として削除されていた
 
 ### 棚卸しの結果(Issue #90、2026-09-18)
 

@@ -1,5 +1,6 @@
 import { Metadata, Viewport } from 'next';
 
+import MoshimoLpTag from '@/components/Analytics/MoshimoLpTag';
 import About from '@/components/LpCareer/About/About';
 import CanvasScale from '@/components/LpCareer/CanvasScale/CanvasScale';
 import CookieBanner from '@/components/LpCareer/CookieBanner/CookieBanner';
@@ -73,6 +74,7 @@ export default function LpCareer() {
         href={lpCareerAsset('/videos/lp-career/fv-pc-poster.webp')}
         media="(min-width: 768px)"
       />
+      <MoshimoLpTag />
       <CanvasScale />
       <StructuredData />
       <Header />

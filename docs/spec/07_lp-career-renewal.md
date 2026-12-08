@@ -947,6 +947,7 @@ Speed Index だけが数値上の減点であるため。
 - 本文は可変幅・可変高さで実装する。ヘッダー・フッターのみLP既存のキャンバス縮尺を使用。本文の書体は LP と同じサブセット(`--lp-career-font-body`)を使う。当初は未収録文字に備えて next/font の全文字版を使っていたが、不足していたのは 20 文字だけだったため charset に追加し、全文字版は廃止した(Issue #100。`/lp-career/complete` のフォント転送量 854KB → 458KB)。
 - metadata は `buildPageMetadata(pages.counselingCompleteLpCareer, { noindex: true })`。sitemapには追加しない。URLパラメータから氏名・予約情報を表示しない。
 - 新規の広告コンバージョン発火処理は追加しない。Issue #67 の計測設計と合わせて別途決定する。
+- もしもアフィリエイトの成果タグはこのページで発火する(Issue #167。LP タグは `/lp-career` 側)。`m_v` に Jicoo の `eventUid` を渡すため、予約単位で突合する場合は Jicoo の転送設定でパラメータ付与を有効にする。詳細は [05_deploy.md](./05_deploy.md)「もしもアフィリエイト」
 
 ### Jicoo予約完了後の遷移
 
@@ -957,7 +958,7 @@ lp-careerの埋め込みホストは、Jicoo公式スクリプトと同じ `redi
 
 1. 「予約ページの編集 → ワークフロー → リダイレクト」を開く。
 2. 「予約完了後」を「任意のURLにリダイレクト」にする。
-3. URLに `https://bug-fix.org/siid/lp-career/complete` を設定して保存する。ゲスト情報のパラメータ付与は不要。
+3. URLに `https://bug-fix.org/siid/lp-career/complete` を設定して保存する。ゲスト情報のパラメータ付与は画面表示には不要だが、もしもアフィリエイトの成果タグが `eventUid` を `m_v` に使う(Issue #167)。
 4. 埋め込みフォームからテスト予約を完了し、親ページ全体が新しい完了ページに遷移することを確認する。
 
 公式ヘルプによると、この機能はTeamプラン以上が必要。現在のアカウント契約・転送先設定はリポジトリから確認できない。
