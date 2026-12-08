@@ -2,6 +2,7 @@ import { Metadata, Viewport } from 'next';
 
 import Link from 'next/link';
 
+import MoshimoConversionTag from '@/components/Analytics/MoshimoConversionTag';
 import CanvasScale from '@/components/LpCareer/CanvasScale/CanvasScale';
 import CookieBanner from '@/components/LpCareer/CookieBanner/CookieBanner';
 import Footer from '@/components/LpCareer/Footer/Footer';
@@ -27,6 +28,7 @@ export const viewport: Viewport = {
 export default function Complete() {
   return (
     <div className={`lp-career ${jostLpCareer.variable} ${barlowSemiCondensedLpCareer.variable} ${baseStyles.LpCareer} ${styles.Complete}`}>
+      <MoshimoConversionTag />
       <CanvasScale />
       <Header lpHref={lpCareerAsset(pages.lpCareer.url)} />
       <main className={styles.Complete__Main}>
