@@ -97,7 +97,8 @@ export const pages = {
     url: '/white-paper',
     description: 'SiiDのサービス紹介資料をダウンロードいただけます。公式LINEへのご登録で、SiiDの特徴や受講生アンケートの結果をまとめた紹介資料をお受け取りください。',
   },
-  // 旧サイト由来のフラット URL 版サンクスページ。既存の /counseling/complete(counselingComplete)とは別ルート
+  // /counseling の予約完了ページ(Jicoo の転送先)。旧サイトと同じ URL。
+  // /counseling/complete は Issue #171 で削除し、next.config.ts の redirects() でここへ 301 している
   counselingCompleteFlat: {
     name: {
       ja: 'お申し込み完了',
@@ -123,14 +124,6 @@ export const pages = {
     url: '/lp-career/complete',
     metaTitle: 'ご予約完了 | SiiD 無料カウンセリング',
     description: '無料カウンセリングのご予約ありがとうございます。確認メールと当日の参加方法をご案内します。',
-  },
-  counselingComplete: {
-    name: {
-      ja: 'ご予約完了',
-      en: 'Thank you',
-    },
-    url: '/counseling/complete',
-    description: '無料カウンセリングのお申し込みありがとうございます。<br />ご予約内容の確認メールをお送りしましたのでご確認ください。',
   },
 };
 

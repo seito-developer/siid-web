@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 
 const BASE = process.env.MAIN_FONT_URL ?? 'https://bug-fix.org/siid';
 const PATHS = ['', 'service', 'courses', 'community', 'line', 'white-paper', 'counseling',
-  'counseling/complete', 'counseling-complete', 'career-path/1', 'career-path/2', 'career-path/3',
+  'counseling-complete', 'career-path/1', 'career-path/2', 'career-path/3',
   'no-such-page'];
 
 const browser = await chromium.launch();

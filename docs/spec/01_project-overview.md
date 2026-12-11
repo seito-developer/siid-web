@@ -35,15 +35,14 @@ ITエンジニア転職 × 生成AI特化プログラミングスクール「Sii
 | `/after-support` | **独立ページ無し**(Issue #11)。実体は `/service` 内 `Support` セクション。ナビは『サービス一覧』→ /service に変更 | `D-1 サービス一覧` 内(3506:10951) |
 | `/line` | 実装済み(2026-07) | `G-1 LINE登録` PC (3506:11427) / SP (3506:6128) |
 | `/counseling` | 実装済み。`ContactButton` のリンク先 | 要確認 |
-| `/counseling/complete` | 実装済み(予約完了・CV 計測、noindex) | Figma 対応なし |
-| `/counseling-complete` | 実装済み(旧 URL 互換、noindex) | Figma 対応なし |
+| `/counseling-complete` | 実装済み。`/counseling` の予約完了(Jicoo の転送先)・CV 計測、noindex | Figma 対応なし |
 | `/contact` | **ルートとして存在しない**。実体は `/counseling` | — |
 | 404 | 実装済み(2026-07 / Issue #24)。dino風ミニゲーム付き。`(Main)/[...notFound]` の catch-all で未知 URL を着地させる | `H-1 409` (3506:11730)。H-1 410〜413 は存在しないことを確認済み(SP はPC縮小構成) |
 | `/lp-career` | 実装済み(2026-09 / Issue #65 ほか。#76 で `lp-2` から改名)。広告流入用の LP。index 対象。仕様は [07](./07_lp-career-renewal.md) | Photoshop 入稿データ(07 参照) |
 | `/lp-career/complete` | 実装済み(2026-09 / Issue #69)。lp-career の予約完了(noindex) | 07 参照 |
 | `/white-paper` | 実装済み(2026-07 / Issue #40)。旧サイトから移植した資料請求ページ(公式LINE誘導) | Figma 対応なし |
 
-> `/lp-1`(旧広告LP)と `/counseling-complete-lp-1` は Issue #48 で削除し、それぞれ `/lp-career`・`/lp-career/complete` へ 301 で寄せた(旧 URL の 301 一覧は [06](./06_migration.md) §4、実装は `next.config.ts` の `redirects()`)。
+> `/lp-1`(旧広告LP)と `/counseling-complete-lp-1` は Issue #48 で削除し、それぞれ `/lp-career`・`/lp-career/complete` へ 301 で寄せた。`/counseling/complete` は Issue #171 で削除し `/counseling-complete` へ 301(旧 URL の 301 一覧は [06](./06_migration.md) §4、実装は `next.config.ts` の `redirects()`)。
 > ルーティングの実体は `src/app/` のディレクトリ構成、URL とメタデータの実体は `src/constants/meta.ts` が唯一の情報源。
 > この表と食い違ったらコードが正で、気付いた時点でこの表を直す。
 
