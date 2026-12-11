@@ -42,14 +42,14 @@
 - **結論: 独立した `/contact` ページは作らない**。問い合わせ/申し込み導線の実体は `/counseling`(無料カウンセリング)であり、`ContactButton` のリンク先も既に `/counseling`。Issue #12 が前提にしていた「`/contact` のリンク切れ」はコード側で解消済みだった。
 - `/counseling` は Jicoo ウィジェット(`event_types/dPvwnhRYxhQB`、本番 bug-fix.org/siid/counseling と同一)を埋め込み済み。Issue #12 では以下を追加した:
   1. **参加特典セクション**(`src/components/Counseling/Benefits/`)= 本番サイトの「7大特典」を逐語で掲載
-  2. **予約完了ページ `/counseling/complete`**(`src/app/(LowerPages)/counseling/complete/`)= サンクス画面。3 ステップ案内 + TOP 導線。`robots: noindex`
+  2. **予約完了ページ `/counseling/complete`**= サンクス画面。3 ステップ案内 + TOP 導線。`robots: noindex`。**Issue #171(2026-12)で削除**。Jicoo の転送先が `/counseling-complete` だったため一度も使われておらず、`/counseling-complete` へ 301 している
 - **アナリティクスタグの引き継ぎは本 PR のスコープ外**(サイト全体の別 Issue で対応)。参考として本番ページで検出したタグ: GA4 `G-54L1JQ7Q7V` / GTM `GTM-58D75LLL`・`GTM-NWT5NTNS`・`GTM-PCDDS7MV`(いずれが SiiD 専用か bug-fix.org 共通かは要確認)
-- Complete ページへの遷移は Jicoo 側のリダイレクト先設定が別途必要(予約完了後に `/counseling/complete` へ飛ばす)。未設定でもページ単体は成立する。
+- 予約完了後の遷移先は Jicoo 側のリダイレクト先設定で決まり、`/siid/counseling-complete` に設定されている(2026-12-11 確認)。完了ページはこの 1 つに一本化した(Issue #171)。
 - **コンバージョン特化レイアウト【対応済み 2026-07 / Issue #42】**: SEO コンサルタントの助言(フォームページから離脱リンクを排除すると CVR が改善する)に基づき、`/counseling` のみ共通クロームを簡易表示に変更。対象パスは `src/constants/conversionFocusedPages.ts` で一元管理し、各コンポーネントが `usePathname()` で判定する。
   - PC ナビ(`NavigationPcLower`)・SP ナビ(`NavigationSp`): ヘッダーごと非表示(`return null`)。当初はリンクなしロゴのみ残す実装だったが、見た目の違和感からオーナー指示で丸ごと非表示に変更(2026-07)
   - フッター(`Footer` / `FooterMenu`): コピーライトのみ表示(メニュー・SNS・プライバシーポリシー等のリンク、CONTACT ボタン、ページトップも非表示)
   - パンくずも TOP へのリンクを含むため `/counseling` からは削除(Issue 記載外だが趣旨に合わせた対応)
-  - `/counseling/complete` は対象外(通常レイアウトのまま)
+  - 予約完了ページ `/counseling-complete` は対象外(通常レイアウトのまま)
 - **PC 下層ナビの個別説明会リンク【対応済み 2026-09 / Issue #148】**: TOP は `Header` の CONTACT ボタンで `/counseling` へ誘導できるが、PC の下層ページはナビにリンクが無く、フッターまでスクロールしないと導線が無かった。`NavigationPcLower` のメニュー末尾(「SiiDコミュニティ」の右)に「Contact / 個別説明会」を他の項目と同じ見た目で追加した。項目は `menuItems.ts` の `pcLowerNavExtraMenuItems` で管理し、`Menu` の `withContact` を指定したときだけ出す(SP のハンバーガーメニューには既に `ContactButton` があり重複するため、`menuItems` 本体には入れない)
 - **予約フォームの左右切れ・高さの不安定を解消【対応済み 2026-09 / Issue #157】**: `/lp-career` で直した現象(#138 / #71)が `/counseling` でも起きていた。
   - 左右切れ: `ContentsArea` の左右余白 32px の内側に `min-width: 320px` + 枠線で置いていたため、375px 幅で iframe 318px(親から 11px はみ出し)、390px 幅で 324px しかなかった。Jicoo のカレンダーは 320px + 左右 15px 前後の余白を前提にしているので、どちらの幅でも「2026年9月」の先頭や土曜の列が切れていた。SP(1279px 以下)はフォームを左右 12px の余白まで広げる(375px 幅で iframe 349px、lp-career と同等)。375px 未満は画面の端まで広げる(320px 幅でもカレンダーは収まるが、Jicoo の入力画面は 348px 必要なため、そこだけわずかに横スクロールが残る)
@@ -89,11 +89,10 @@
   - フォントは LP 専用に `(Lp)/fonts.ts` で定義(Noto Sans JP 400-900 / Poppins 500-800 / Barlow Semi Condensed 700)。`constants/common.ts` は変更しない
   - セクションは `src/components/Lp1/` に分割。FAQ 開閉・SP追従CTA・Jicoo ウィジェット遅延ロード(IntersectionObserver, rootMargin 600px)のみ client component
   - metadata は旧 head から移植。**noindex**(新TOPと訴求が重複するため。2026-07 オーナー決定)
-- **`/counseling-complete`**(と、Issue #48 で削除した `/counseling-complete-lp-1`) — 申込完了ページ(noindex)。(LowerPages) パターンで新サイトデザインに載せ替え。`/counseling-complete-lp-1` は `/lp-career/complete` へ 301(2026-09-12 決定。同ページが発火していた OpenAI Ads の CV は止まる)
+- **`/counseling-complete`**(と、Issue #48 で削除した `/counseling-complete-lp-1`) — 申込完了ページ(noindex)。`/counseling` の Jicoo の転送先で、予約完了ページの実体(Issue #171 で `/counseling/complete` を削除し、こちらへ 301)。(LowerPages) パターンで新サイトデザインに載せ替え。`/counseling-complete-lp-1` は `/lp-career/complete` へ 301(2026-09-12 決定。同ページが発火していた OpenAI Ads の CV は止まる)
   - 2 ページは見た目・文言とも同一で、本体は共通コンポーネント `src/components/CounselingComplete/CounselingCompleteSection.tsx` に集約(旧サイトでも両 URL がほぼ同一内容で存在。`/counseling-complete` はオーナー指示で追加 2026-07)
   - OpenAI Ads の CV 計測 `__bugfixTrackOpenAIAds('appointment_scheduled', {type:'customer_action'})` を両ページともマウント時に 1 回発火(`src/components/Analytics/TrackOpenAiAdsConversion.tsx`。発火関数は Analytics.tsx が env `NEXT_PUBLIC_OPENAI_ADS_PIXEL_ID` 設定時に定義)
-  - meta 定義は `pages.counselingCompleteFlat`(既存 `/counseling/complete` 用の `counselingComplete` キーとは別。`counselingCompleteLp1` は #48 で削除)
-  - ※既存 `/counseling/complete` には CV 発火なし(必要なら同コンポーネントを配置するだけで対応可能・別 Issue 推奨)
+  - meta 定義は `pages.counselingCompleteFlat`(`/counseling/complete` 用だった `counselingComplete` は #171、`counselingCompleteLp1` は #48 で削除)
 - **`/white-paper`** — 資料請求ページ(index 可・sitemap 登録済み)。資料イメージ 2 枚 + 公式LINE誘導(`https://bit.ly/4p3SOBn`)。(LowerPages) パターン。導線はフッターのメインメニュー(`footerExtraMenuItems`、Issue #131)
 
 ## 未確定事項

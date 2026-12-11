@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
   // source / destination には basePath('/siid')が自動で付く。旧サイトの正規 URL は末尾スラッシュ付き
   // (/siid/career/)だが、Next.js が先に末尾スラッシュを外す(308)ため、ここでは付けずに書く。
   // 旧 URL と同じパスで実装済みのページ(counseling・counseling-complete・white-paper)は対象外。
-  // 特に counseling-complete は旧 URL 互換ページのため、ここに書くとページより優先されて到達不能になる。
+  // 特に counseling-complete は予約完了ページの実体のため、ここに書くとページより優先されて到達不能になる。
   async redirects() {
     const toLpCareer = ['/lp-1', '/lp-1/:path*', '/lp-2', '/lp-2/:path*'].map((source) => ({
       source,
@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
       // lp-1 は廃止(2026-09-10)。/lp-2 は Issue #76 で lp-career に改名する前の URL
       ...toLpCareer,
       { source: '/counseling-complete-lp-1', destination: '/lp-career/complete', statusCode: 301 },
+      // 予約完了ページは /counseling-complete に一本化した(Issue #171)。Jicoo の転送先も /counseling-complete
+      { source: '/counseling/complete', destination: '/counseling-complete', statusCode: 301 },
     ];
   },
   async headers() {
