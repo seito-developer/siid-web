@@ -6,7 +6,7 @@ import { getInterviews } from '@/lib/getInterviews';
 import { getTotalPages } from '@/utils/pagination';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // noindex ページは除外: サンクスページ(counseling/complete, counseling-complete,
+  // noindex ページは除外: サンクスページ(counseling-complete,
   // lp-career/complete)と、広告専用 LP の lp-career(Issue #99)。
   const staticPaths = [
     pages.index.url,

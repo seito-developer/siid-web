@@ -186,8 +186,7 @@ handleStringHTML(pages.xxx.description, true)
 | `/community` | `(Main)/(LowerPages)/community/page.tsx` | |
 | `/service` | `(Main)/(LowerPages)/service/page.tsx` | `after-support` の実体（`Support` セクション）もここ |
 | `/counseling` | `(Main)/(LowerPages)/counseling/page.tsx` | `ContactButton` のリンク先（`/contact` は存在しない） |
-| `/counseling/complete` | `(Main)/(LowerPages)/counseling/complete/page.tsx` | 予約完了・CV 計測（noindex） |
-| `/counseling-complete` | `(Main)/(LowerPages)/counseling-complete/page.tsx` | 旧 URL 互換（noindex） |
+| `/counseling-complete` | `(Main)/(LowerPages)/counseling-complete/page.tsx` | `/counseling` の予約完了（Jicoo の転送先）・CV 計測（noindex） |
 | `/line` | `(Main)/(LowerPages)/line/page.tsx` | LINE 登録 |
 | `/white-paper` | `(Main)/(LowerPages)/white-paper/page.tsx` | 資料請求（公式LINE誘導） |
 | `/lp-career` | `(Lp)/lp-career/page.tsx` | 広告流入用の LP（index 対象。`docs/spec/07_lp-career-renewal.md`） |
@@ -195,7 +194,7 @@ handleStringHTML(pages.xxx.description, true)
 | 404 | `(Main)/not-found.tsx` + `(Main)/[...notFound]/page.tsx` + `(Main)/404/page.tsx` | dino風ミニゲーム付き。`/404` という URL は `next build` が出力する Pages Router 由来の `404.html` に一致してしまうため、App Router 側にも `404/page.tsx` を置いて `notFound()` へ寄せている（Issue #154。dev では再現しない） |
 
 ※ `/contact` と `/after-support` は**ルートとして存在しない**（それぞれ `/counseling` と `/service` が実体）。ナビ構成の実際の値は `src/constants/menuItems.ts` を見ること。
-※ 旧サイトの URL（`/career`・`/tuition`・`/voices`・`/lp-1`・`/lp-2`・`/counseling-complete-lp-1`）は `next.config.ts` の `redirects()` で 301。一覧は `docs/spec/06_migration.md` §4。
+※ 旧サイトの URL（`/career`・`/tuition`・`/voices`・`/lp-1`・`/lp-2`・`/counseling-complete-lp-1`）と、削除した `/counseling/complete`（Issue #171）は `next.config.ts` の `redirects()` で 301。一覧は `docs/spec/06_migration.md` §4。
 
 ---
 

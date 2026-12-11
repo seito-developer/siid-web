@@ -68,7 +68,7 @@ TOP の News(「コラム」記事)と卒業生の進路(「受講生様イン�
 | `/lp-career` | LP タグ `https://r.moshimo.com/af/r/maftag.js` | `MoshimoLpTag`(`next/script` の `lazyOnload`。FV の LCP と帯域を取り合わないため) |
 | `/lp-career/complete` | 成果タグ `https://r.moshimo.com/af/r/result.js?p_id=7443&pc_id=21468&m_v=<eventUid>` | `MoshimoConversionTag`(クライアントで URL の `eventUid` を読み、`id="msmaf"` の script を挿入) |
 
-- 他のページ(`/counseling-complete`・`/counseling/complete` を含む)には出力しない(オーナー指定)
+- 他のページ(`/counseling-complete` を含む)には出力しない(オーナー指定)
 - `m_v` は Jicoo が予約完了後の転送先 URL に付ける `eventUid`(旧サイトと同じ方式)。Jicoo の転送設定でパラメータ付与を切っていると `m_v` は空で送られる
 - lp-career の Cookie 同意(07 §13.4)は Google Consent Mode のみで、KARTE・OpenAI Ads と同様にこのタグも同意の有無に関係なく読み込む
 - 経緯: 旧サイトでは 2026-03 に成果タグ(`/siid/counseling-complete`)と全ページの LP タグを追加。LP タグは 2026-06 に「未使用」として、成果タグは 2026-07-23 に「契約終了」として削除されていた
@@ -94,7 +94,7 @@ GTM コンテナの中身は公開されている `https://www.googletagmanager.
 現行サイトへの SEO コンサル指摘のうち本リポジトリに該当する項目を Issue #36 で対応済み。
 
 - **サイト URL**: `NEXT_PUBLIC_SITE_URL`(未設定時は `https://bug-fix.org/siid`)を `src/constants/meta.ts` の `SITE_URL` で参照。canonical・OGP・sitemap の絶対 URL 生成に使用
-- **metadata**: `buildPageMetadata()`(`src/constants/meta.ts`)が title / description / canonical / openGraph / twitter を一括生成。全ページで使用。`/counseling/complete` は noindex
+- **metadata**: `buildPageMetadata()`(`src/constants/meta.ts`)が title / description / canonical / openGraph / twitter を一括生成。全ページで使用。サンクスページ(`/counseling-complete`・`/lp-career/complete`)は noindex
 - **OGP 画像**: `public/ogp.png`(1200×630、Figma 4265:8754)。favicon は `src/app/favicon.ico`(16/32/48px、Figma 4265:8761)、apple-touch-icon は `src/app/apple-icon.png`(180px、Figma 4265:8766、Next.js のファイル規約で自動配線)
 - **sitemap**: `src/app/sitemap.ts`(`/sitemap.xml`)。GSC には sitemap URL を直接送信する。**robots.txt はドメインルート(bug-fix.org)でのみ有効なため本リポジトリでは実装せず、別プロジェクト(現行サイト側)で対応する**(PR #37 レビューでの決定)
 - **構造化データ**: TOP に Organization の JSON-LD(`src/components/JsonLd/JsonLd.tsx`)。パンくずを表示する下層ページには BreadcrumbList を `src/components/Breadcrumb/Breadcrumb.tsx` が自動出力する(Issue #97)。ページ側での追加作業は不要で、`BreadcrumbProps[]` の `url` がそのまま `SITE_URL` 起点の絶対 URL(`absoluteUrl()`)になる。`/lp-career` は独立 LP のため `LpCareer/StructuredData` が別途 `@graph` を出力する
