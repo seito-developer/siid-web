@@ -65,7 +65,7 @@ TOP の News(「コラム」記事)と卒業生の進路(「受講生様イン�
 
 | ページ | タグ | 実装 |
 |------|------|------|
-| `/lp-career` | LP タグ `https://r.moshimo.com/af/r/maftag.js` | `MoshimoLpTag`(`next/script` の `lazyOnload`。FV の LCP と帯域を取り合わないため) |
+| `/lp-career` | LP タグ `https://r.moshimo.com/af/r/maftag.js` | `MoshimoLpTag` が初期HTMLに `<script async>` を1件出力する。画像の読み込み完了を待たずに取得を開始する（Issue #174） |
 | `/lp-career/complete` | 成果タグ `https://r.moshimo.com/af/r/result.js?p_id=7443&pc_id=21468&m_v=<eventUid>` | `MoshimoConversionTag`(クライアントで URL の `eventUid` を読み、`id="msmaf"` の script を挿入) |
 
 - 他のページ(`/counseling-complete` を含む)には出力しない(オーナー指定)
