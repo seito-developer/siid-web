@@ -1,22 +1,31 @@
+/*
+ * Cookie 同意バナー(docs/spec/07_lp-career-renewal.md §13.4)。
+ *
+ * SP(〜767px)はヘッダー直下の細い帯にする。画面下に置くと、FV の予約ボタンと
+ * 追従 CTA(StickyCta)を覆ってしまうため(siid-marketing#357)。
+ * ドロワー(z-index 200)を開いたときはドロワーが上に来るよう、SP は 150 にする。
+ * PC(768px〜)は従来どおり画面下に置く(PC では StickyCta を出さない)。
+ */
+
 .CookieBanner {
   position: fixed;
-  inset: auto 12px 12px;
-  z-index: 300;
+  /* ヘッダーは設計幅 375px で拡縮するため、高さ(--lp-career-header-h-sp: 42px)も同じ比率で換算する */
+  inset: calc(100vw * 42 / 375 + 6px) 8px auto;
+  z-index: 150;
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 720px;
-  margin-inline: auto;
-  padding: 16px 18px;
-  border-radius: 10px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 12px;
+  border-radius: 8px;
   background: rgba(19, 26, 62, 0.97);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   color: var(--lp-career-white);
 }
 
 .CookieBanner__Text {
-  font-size: 12px;
-  line-height: 1.8;
+  flex: 1;
+  font-size: 10.5px;
+  line-height: 1.6;
   letter-spacing: var(--lp-career-tracking-sm);
 }
 
@@ -27,16 +36,17 @@
 
 .CookieBanner__Actions {
   display: flex;
-  justify-content: flex-end;
-  gap: 10px;
+  flex: none;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .CookieBanner__Actions button {
-  min-width: 104px;
-  padding: 9px 16px;
+  min-width: 72px;
+  padding: 6px 10px;
   border-radius: 6px;
   font-family: var(--lp-career-font-body);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -55,13 +65,30 @@
 
 @media screen and (min-width: 768px) {
   .CookieBanner {
-    flex-direction: row;
-    align-items: center;
+    inset: auto 12px 12px;
+    z-index: 300;
     justify-content: space-between;
     gap: 24px;
+    max-width: 720px;
+    margin-inline: auto;
+    padding: 16px 18px;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .CookieBanner__Text {
+    font-size: 12px;
+    line-height: 1.8;
   }
 
   .CookieBanner__Actions {
-    flex: none;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .CookieBanner__Actions button {
+    min-width: 104px;
+    padding: 9px 16px;
+    font-size: 13px;
   }
 }
