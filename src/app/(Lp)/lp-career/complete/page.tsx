@@ -4,7 +4,6 @@ import Link from 'next/link';
 
 import MoshimoConversionTag from '@/components/Analytics/MoshimoConversionTag';
 import CanvasScale from '@/components/LpCareer/CanvasScale/CanvasScale';
-import CookieBanner from '@/components/LpCareer/CookieBanner/CookieBanner';
 import Footer from '@/components/LpCareer/Footer/Footer';
 import Header from '@/components/LpCareer/Header/Header';
 import { lpCareerAsset } from '@/constants/lpCareerAssets';
@@ -77,7 +76,6 @@ export default function Complete() {
         </div>
       </main>
       <Footer />
-      <CookieBanner />
     </div>
   );
 }

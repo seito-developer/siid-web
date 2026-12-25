@@ -70,7 +70,7 @@ TOP の News(「コラム」記事)と卒業生の進路(「受講生様イン�
 
 - 他のページ(`/counseling-complete` を含む)には出力しない(オーナー指定)
 - `m_v` は Jicoo が予約完了後の転送先 URL に付ける `eventUid`(旧サイトと同じ方式)。Jicoo の転送設定でパラメータ付与を切っていると `m_v` は空で送られる
-- lp-career の Cookie 同意(07 §13.4)は Google Consent Mode のみで、KARTE・OpenAI Ads と同様にこのタグも同意の有無に関係なく読み込む
+- lp-career の Cookie 同意バナー(07 §13.4)は 2026-12 に廃止した。このタグは KARTE・OpenAI Ads と同様に常に読み込む
 - 経緯: 旧サイトでは 2026-03 に成果タグ(`/siid/counseling-complete`)と全ページの LP タグを追加。LP タグは 2026-06 に「未使用」として、成果タグは 2026-07-23 に「契約終了」として削除されていた
 
 ### 棚卸しの結果(Issue #90、2026-09-18)

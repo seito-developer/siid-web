@@ -1,12 +1,10 @@
-# #177 SP の Cookie 同意バナーを予約ボタンに重ならない位置へ
+# #177 lp-career の Cookie 同意バナーを廃止する
 
 ローカル（`next dev`）で、Cookie 未同意の状態を撮影。
 
 | ファイル | 画面 |
 |---|---|
 | before-fv.png | 変更前・SP 375×740 の最初の画面。バナーが FV の予約ボタンを覆う |
-| after-fv.png | 変更後・同じ画面。バナーはヘッダー直下の帯になり、予約ボタンが見える |
-| after-scroll.png | 変更後・下へスクロールした後。追従 CTA がバナーに隠れない |
-| after-pc.png | 変更後・PC 1280×800。PC は従来どおり画面下（変更なし） |
+| after-fv.png | 変更後・同じ画面。バナーが無く、予約ボタンが見える |
 
-ほかに確認したこと：SP でドロワーを開くと、バナーの位置の最前面がドロワーになる（`elementFromPoint` で確認）。320×568 でも帯が崩れない。
+ほかに確認したこと：`/siid/lp-career` の HTML に、同意の保存キー（`lp-career-cookie-consent`）と Consent Mode の既定値（`consent','default'`）が出力されていないこと。`/siid/lp-career/complete` が 200 で表示されること。
