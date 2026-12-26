@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import CareerPath from '@/components/CareerPath/CareerPath';
 import Comparison from '@/components/Comparison/Comparison';
 import Cource from '@/components/Cource/Cource';
+import CourseJsonLd from '@/components/CourseJsonLd/CourseJsonLd';
 import FadeInOnScroll from '@/components/FadeInOnScroll/FadeInOnScroll';
 import Faq from '@/components/Faq/Faq';
 import GenerativeAi from '@/components/GenerativeAi/GenerativeAi';
@@ -35,6 +36,7 @@ export default async function Home() {
       <Opening />
       <FadeInOnScroll />
       <JsonLd />
+      <CourseJsonLd withInstructor />
       <div className={styles.Home}>
         <Header />
         <div className={styles.Home__Hero}>
