@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import Breadcrumb, { BreadcrumbProps } from '@/components/Breadcrumb/Breadcrumb';
 import ContentsArea from '@/components/ContentsArea/ContentsArea';
 import ReskillBannerSection from '@/components/Cource/ReskillBannerSection/ReskillBannerSection';
+import CourseJsonLd from '@/components/CourseJsonLd/CourseJsonLd';
 import CourseAdvice from '@/components/Courses/CourseAdvice/CourseAdvice';
 import CourseComparison from '@/components/Courses/CourseComparison/CourseComparison';
 import CoursePlans from '@/components/Courses/CoursePlans/CoursePlans';
@@ -26,6 +27,7 @@ export default function Courses() {
 
   return (
     <div className={styles.Courses}>
+      <CourseJsonLd />
       <Headline
         subTitle={pages.courses.name.ja}
         title={pages.courses.name.en}
