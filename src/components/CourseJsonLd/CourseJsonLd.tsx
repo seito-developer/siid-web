@@ -23,7 +23,8 @@ function toYen(price: string): number {
 function buildCourses() {
   const { plans } = getCoursePlansData();
   return plans
-    .filter((plan) => plan.price)
+    // 数字の入った料金があるプランだけ(「要相談」等が price: 0 で出ないように)
+    .filter((plan) => plan.price && toYen(plan.price) > 0)
     .map((plan) => {
       // ["Career", "+Full Support"] → "Career + Full Support"
       const name = `${plan.title.join(' ').replace(/\+(?=\S)/g, '+ ')}コース`;
@@ -33,7 +34,7 @@ function buildCourses() {
       return {
         '@type': 'Course',
         name,
-        description: `${plan.description}。受講期間12ヶ月のオンラインスクール。${subsidized}`,
+        description: `${plan.description.replace(/。$/, '')}。受講期間12ヶ月のオンラインスクール。${subsidized}`,
         url: absoluteUrl(pages.courses.url),
         provider: PROVIDER,
         inLanguage: 'ja',
