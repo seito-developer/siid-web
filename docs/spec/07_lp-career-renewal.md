@@ -446,33 +446,19 @@ LP は 1 ページ完結のため、サイト内リンク(コース一覧等)は
 - canonical: `${SITE_URL}/lp-career`
 - OGP 画像: FV から書き出した WebP/PNG を `public/images/lp-career/ogp.png` に配置。
 
-### 11.1 noindex の扱い(決定: noindex。2026-09-17)
+### 11.1 noindex の扱い(決定: index。2026-12-26 に noindex から変更)
 
-**`/siid/lp-career` は noindex にする。** sitemap からも除外する。
+**`/siid/lp-career` は index させる。** sitemap にも入れる。予約完了ページ `/siid/lp-career/complete` は noindex のまま。
 
 検討の経緯:
 
 - 公開時(2026-09-15)は「情報量が TOP を上回るため index させる価値がある」と判断して index 対象にした
-- しかし SEO コンサルのレポート No.1 は、広告専用 LP について **「`/siid/` との重複評価を避け、検索流入は `/siid/` に集約する」** ために noindex を推奨していた
-- 実際、旧サイトでは KW「siid」で `/siid/`(1 位)に加えて `/siid/voices/`(8 位)・`/siid/career/`(10 位・15 位)が同時にヒットしており、評価の分散が起きていた
-- 広告からの流入は noindex でも影響しない
-
-→ オーナー判断で **noindex** に決定(Issue #99)。旧 `/siid/lp-1` が noindex だったので、方針としても一貫する。
-
-実装:
-
-```ts
-// src/app/(Lp)/lp-career/page.tsx
-export const metadata: Metadata = buildPageMetadata(pages.lpCareer, {
-  noindex: true,
-  ogpImagePath: '/images/lp-career/ogp.png',
-});
-```
-
-`src/app/sitemap.ts` の `staticPaths` からも外している。
+- 2026-09-17、SEO コンサルのレポート No.1 の「`/siid/` との重複評価を避け、検索流入は `/siid/` に集約する」推奨に従い、オーナー判断で noindex にした(Issue #99)
+- 2026-12、GIG の改善提案(siid-marketing#355 の改善案6)で、目標達成率・受講生満足度、よくある質問8問、内定までの5ステップ、通常価格などが LP にしか無く、検索にも AI の回答にも出ていないと指摘された
+- → オーナー判断で **noindex を外す**(Issue #185)
 
 **canonical・OGP はそのまま出力する。** noindex でも SNS シェア時のカードは必要で、
-canonical は将来 index に戻す場合にそのまま使えるため。
+canonical は index に戻した今もそのまま使っている。
 
 ---
 
@@ -580,8 +566,8 @@ ABOUT セクションで検証した結果:
 | ○ | メタ/SEO | meta description | ページ要約＋CTA 140〜300 字 |
 | ○ | メタ/SEO | canonical | `<link rel="canonical">` に正規 URL |
 | ○ | メタ/SEO | robots.txt | `User-agent: *` / `Allow: /` / Sitemap 行 |
-| ○ | メタ/SEO | sitemap.xml | 全公開ページの URL を列挙(自動生成)。lp-career は noindex のため対象外 |
-| ○ | メタ/SEO | noindex 確認 | `<meta name="robots" content="noindex,nofollow">` を出力(§11.1 の決定) |
+| ○ | メタ/SEO | sitemap.xml | 全公開ページの URL を列挙(自動生成)。lp-career も含める(§11.1) |
+| ○ | メタ/SEO | robots 確認 | noindex を出力しない(§11.1 の決定。2026-12-26 に変更) |
 | ○ | メタ/SEO | html lang | `<html lang="ja">` |
 | ○ | メタ/SEO | 構造化データ | JSON-LD で Organization・BreadcrumbList |
 | ○ | OGP/SNS | og:title / og:description | title と同等 or シェア用文言 |
