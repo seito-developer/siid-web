@@ -3,7 +3,6 @@ import { Metadata, Viewport } from 'next';
 import MoshimoLpTag from '@/components/Analytics/MoshimoLpTag';
 import About from '@/components/LpCareer/About/About';
 import CanvasScale from '@/components/LpCareer/CanvasScale/CanvasScale';
-import CookieBanner from '@/components/LpCareer/CookieBanner/CookieBanner';
 import Counselling from '@/components/LpCareer/Counselling/Counselling';
 import Difference from '@/components/LpCareer/Difference/Difference';
 import Faq from '@/components/LpCareer/Faq/Faq';
@@ -97,7 +96,6 @@ export default function LpCareer() {
       </main>
       <Footer />
       <StickyCta />
-      <CookieBanner />
     </div>
   );
 }
